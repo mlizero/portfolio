@@ -6,8 +6,7 @@ export function Board() {
   return (
     <svg viewBox="0 0 600 500" aria-hidden className="h-auto w-full overflow-visible">
       {traces.map((d, k) => (<g key={d}>
-        <motion.path d={d} fill="none" stroke="rgb(var(--accent))" strokeWidth="2" strokeLinejoin="round" initial={{ pathLength: 0, opacity: 0.2 }} animate={{ pathLength: 1, opacity: 0.8 }} transition={{ delay: 0.6 + k * 0.15, duration: 1.4, ease: "easeInOut" }} />
-        <circle r="3.5" fill="rgb(var(--accent))" opacity="0">
+          <motion.path d={d} fill="none" stroke="rgb(var(--accent))" strokeWidth="2" strokeLinejoin="round" {...({ initial: { pathLength: 0, opacity: 0.2 }, animate: { pathLength: 1, opacity: 0.8 } } as object)} transition={{ delay: 0.6 + k * 0.15, duration: 1.4, ease: "easeInOut" }} />        <circle r="3.5" fill="rgb(var(--accent))" opacity="0">
           <animateMotion dur={`${3 + k * 0.6}s`} repeatCount="indefinite" path={d} begin={`${2 + k * 0.3}s`} />
           <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur={`${3 + k * 0.6}s`} repeatCount="indefinite" begin={`${2 + k * 0.3}s`} />
         </circle>
